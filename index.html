@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Tiny Planet Hop is a fast circular runner for desktop and mobile browsers.">
+    <title>Tiny Planet Hop</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css?v=20260527a2">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar" aria-label="Run controls">
+        <div>
+          <p class="eyebrow">Daily micro run</p>
+          <h1>Tiny Planet Hop</h1>
+        </div>
+        <div class="actions">
+          <button class="primary" id="startButton" type="button">Start run</button>
+          <button id="pauseButton" type="button" disabled>Pause</button>
+        </div>
+      </section>
+
+      <section class="play-area" aria-label="Tiny Planet Hop game">
+        <div class="hud" aria-live="polite">
+          <div>
+            <span>Score</span>
+            <strong id="scoreValue">0</strong>
+          </div>
+          <div>
+            <span>Time</span>
+            <strong id="timeValue">45.0</strong>
+          </div>
+          <div>
+            <span>Lives</span>
+            <strong id="livesValue">3</strong>
+          </div>
+          <div>
+            <span>Combo</span>
+            <strong id="comboValue">x1</strong>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="gameCanvas" width="960" height="720" aria-label="Circular runner game canvas"></canvas>
+          <div class="screen-note" id="screenNote">Jump over red craters. Grab yellow starbits. Reach sunrise before time runs out.</div>
+        </div>
+
+        <div class="control-row" aria-label="Difficulty">
+          <button class="chip active" type="button" data-difficulty="breezy">Breezy</button>
+          <button class="chip" type="button" data-difficulty="comet">Comet</button>
+          <button class="chip" type="button" data-difficulty="meteor">Meteor</button>
+          <button class="jump" id="jumpButton" type="button">Jump</button>
+        </div>
+      </section>
+
+      <section class="status-grid" aria-label="Run details">
+        <div>
+          <span>Goal</span>
+          <strong id="goalText">Reach the sunrise gate.</strong>
+        </div>
+        <div>
+          <span>Best local score</span>
+          <strong id="bestText">0</strong>
+        </div>
+        <div>
+          <span>Controls</span>
+          <strong>Space, Up, tap, or Jump</strong>
+        </div>
+        <div>
+          <span>Seed</span>
+          <strong id="seedText">today</strong>
+        </div>
+      </section>
+
+      <section class="result-panel" id="resultPanel" hidden aria-live="polite">
+        <div>
+          <p class="eyebrow">Run result</p>
+          <h2 id="resultTitle">Ready</h2>
+          <p id="resultCopy">Start a run to get a shareable result.</p>
+        </div>
+        <button id="shareButton" type="button">Copy result</button>
+      </section>
+    </main>
+
+    <script type="module" src="src/app.js?v=20260527a2"></script>
+  </body>
+</html>
