@@ -7,6 +7,7 @@ import {
   getLocalDateKey,
   requestJump,
   startGame,
+  summarizeStageRoute,
   tick
 } from "../src/game.js";
 
@@ -20,6 +21,7 @@ for (const difficulty of Object.keys(DIFFICULTIES)) {
   assert.ok(first.stars.length >= 20, `${difficulty} has enough starbits`);
   assert.ok(first.rings.length >= 3, `${difficulty} has sky rings`);
   assert.equal(first.objects.at(-1).type, "finish", `${difficulty} ends with a finish gate`);
+  assert.match(summarizeStageRoute(first), /^\d+ hazards, \d+ pickups, \d+ sky rings$/);
 }
 
 const defaultDate = getLocalDateKey(new Date("2026-05-26T18:00:00.000Z"));
@@ -48,7 +50,7 @@ const share = buildShareText(skilled);
 assert.match(share, /Tiny Planet Hop 2026-05-27 Breezy/);
 assert.match(share, /reached sunrise/);
 
-console.log("Smoke tests passed: deterministic daily stages, controls, hazard resolution, finish flow, and share text.");
+console.log("Smoke tests passed: deterministic daily stages, route summary, controls, hazard resolution, finish flow, and share text.");
 
 function playSkilledRun(seedText, difficulty) {
   const run = createGame({ seedText, difficulty });

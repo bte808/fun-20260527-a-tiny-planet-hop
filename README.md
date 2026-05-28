@@ -19,18 +19,20 @@ No code, copy, design, or assets were copied from those projects.
 ## What you can do
 
 - Start a one-minute circular runner immediately.
+- Restart a run from the main button without waiting for a crash or timeout.
 - Jump with Space, Arrow Up, tap/click, or the Jump button.
 - Clear red craters and sparks.
 - Collect low and high starbits.
 - Aim for sky rings to build combo.
 - Reach the sunrise gate for a time and lives bonus.
 - Pick Breezy, Comet, or Meteor difficulty.
+- Preview the daily route count for hazards, pickups, and sky rings before you start.
 - Copy a short share result after the run.
 - Keep a local best score per date and difficulty.
 
 ## Why it is fun
 
-The player is always moving, so each choice is tiny and urgent: jump now, wait half a beat, or risk clipping a crater to keep a combo alive. The whole run fits in under a minute, but the daily seed, three speeds, starbits, rings, and local best score make it easy to retry.
+The player is always moving, so each choice is tiny and urgent: jump now, wait half a beat, or risk clipping a crater to keep a combo alive. The whole run fits in under a minute, but the daily seed, route preview, three speeds, starbits, rings, and local best score make it easy to retry.
 
 ## How to run
 
@@ -49,7 +51,7 @@ npm run check
 npm test
 ```
 
-The smoke test verifies deterministic daily stage generation, the Asia/Shanghai date helper, jump controls, hazard resolution, a finishable skilled Breezy run, and share text.
+The smoke test verifies deterministic daily stage generation, route summary text, the Asia/Shanghai date helper, jump controls, hazard resolution, a finishable skilled Breezy run, and share text.
 
 ## Project shape
 
@@ -61,7 +63,6 @@ The smoke test verifies deterministic daily stage generation, the Asia/Shanghai 
 
 ## Possible next steps
 
-- Add a daily leaderboard string that can be pasted into chat.
 - Add one more planet skin unlocked by a clean run.
 - Add audio beeps using the Web Audio API.
 - Add optional ghost replay for the previous best run.

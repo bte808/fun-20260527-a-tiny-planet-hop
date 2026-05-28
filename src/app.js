@@ -5,9 +5,10 @@ import {
   getLocalDateKey,
   requestJump,
   startGame,
+  summarizeStageRoute,
   tick,
   togglePause
-} from "./game.js?v=20260527a2";
+} from "./game.js?v=20260528a1";
 
 const canvas = document.querySelector("#gameCanvas");
 const context = canvas.getContext("2d");
@@ -26,6 +27,7 @@ const comboValue = document.querySelector("#comboValue");
 const bestText = document.querySelector("#bestText");
 const seedText = document.querySelector("#seedText");
 const goalText = document.querySelector("#goalText");
+const routeText = document.querySelector("#routeText");
 const difficultyButtons = [...document.querySelectorAll("[data-difficulty]")];
 
 let difficulty = "breezy";
@@ -39,7 +41,7 @@ syncHud();
 renderScene();
 
 startButton.addEventListener("click", () => {
-  if (game.mode === "ended") {
+  if (game.mode !== "ready") {
     resetRun();
   }
   startGame(game);
@@ -153,6 +155,7 @@ function syncHud() {
   startButton.textContent = snapshot.mode === "ended" ? "Run again" : snapshot.mode === "ready" ? "Start run" : "Restart";
   bestText.textContent = Number(localStorage.getItem(bestKey()) ?? 0).toLocaleString("en-US");
   goalText.textContent = `${DIFFICULTIES[difficulty].label}: reach sunrise with 3 lives and a clean combo.`;
+  routeText.textContent = summarizeStageRoute(game.stage);
 }
 
 function syncDifficultyButtons() {

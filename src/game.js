@@ -242,6 +242,11 @@ export function buildShareText(game) {
   return `Tiny Planet Hop ${game.seedText} ${DIFFICULTIES[game.difficulty].label}: ${snapshot.score} pts, ${snapshot.collectedCount}/${snapshot.totalStars} starbits, ${snapshot.clearedHazardCount}/${snapshot.totalHazards} craters cleared, ${resultText}.`;
 }
 
+export function summarizeStageRoute(stage) {
+  const pickupCount = stage.stars.length + stage.rings.length;
+  return `${stage.hazards.length} hazards, ${pickupCount} pickups, ${stage.rings.length} sky rings`;
+}
+
 function updateJumpPhysics(game, deltaSeconds) {
   if (game.grounded) {
     game.height = 0;
