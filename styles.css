@@ -239,6 +239,21 @@ canvas {
   line-height: 1.25;
 }
 
+.challenge-card {
+  display: grid;
+  gap: 8px;
+}
+
+.inline-action {
+  width: 100%;
+  min-height: 38px;
+  padding: 0 10px;
+  color: #0b4f49;
+  border-color: rgba(42, 157, 143, 0.42);
+  background: #e2fbf5;
+  font-size: 0.9rem;
+}
+
 .result-panel {
   display: flex;
   align-items: center;

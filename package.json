@@ -11,7 +11,9 @@
   "keywords": [
     "browser-game",
     "canvas",
+    "daily-seed",
     "runner",
+    "shareable-challenge",
     "static-site"
   ],
   "license": "MIT"

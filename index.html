@@ -6,7 +6,7 @@
     <meta name="description" content="Tiny Planet Hop is a fast circular runner for desktop and mobile browsers.">
     <title>Tiny Planet Hop</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css?v=20260528a1">
+    <link rel="stylesheet" href="styles.css?v=20260603a1">
   </head>
   <body>
     <main class="shell">
@@ -75,6 +75,11 @@
           <span>Seed</span>
           <strong id="seedText">today</strong>
         </div>
+        <div class="challenge-card">
+          <span>Challenge</span>
+          <strong id="challengeText">Daily route</strong>
+          <button class="inline-action" id="challengeButton" type="button">Copy route link</button>
+        </div>
       </section>
 
       <section class="result-panel" id="resultPanel" hidden aria-live="polite">
@@ -87,6 +92,6 @@
       </section>
     </main>
 
-    <script type="module" src="src/app.js?v=20260528a1"></script>
+    <script type="module" src="src/app.js?v=20260603a1"></script>
   </body>
 </html>

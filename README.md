@@ -27,14 +27,18 @@ No code, copy, design, or assets were copied from those projects.
 - Reach the sunrise gate for a time and lives bonus.
 - Pick Breezy, Comet, or Meteor difficulty.
 - Preview the daily route count for hazards, pickups, and sky rings before you start.
+- Open a specific route with `?date=YYYY-MM-DD&difficulty=breezy`.
+- Copy the current route link as a replayable challenge.
 - Copy a short share result after the run.
 - Keep a local best score per date and difficulty.
 
 ## Why it is fun
 
-The player is always moving, so each choice is tiny and urgent: jump now, wait half a beat, or risk clipping a crater to keep a combo alive. The whole run fits in under a minute, but the daily seed, route preview, three speeds, starbits, rings, and local best score make it easy to retry.
+The player is always moving, so each choice is tiny and urgent: jump now, wait half a beat, or risk clipping a crater to keep a combo alive. The whole run fits in under a minute, but the daily seed, route preview, shareable challenge link, three speeds, starbits, rings, and local best score make it easy to retry.
 
 ## How to run
+
+Public demo: <https://bte808.github.io/fun-20260527-a-tiny-planet-hop/>
 
 Open `index.html` directly, or run a local static server:
 
@@ -51,7 +55,7 @@ npm run check
 npm test
 ```
 
-The smoke test verifies deterministic daily stage generation, route summary text, the Asia/Shanghai date helper, jump controls, hazard resolution, a finishable skilled Breezy run, and share text.
+The smoke test verifies deterministic daily stage generation, route summary text, the Asia/Shanghai date helper, jump controls, hazard resolution, a finishable skilled Breezy run, and challenge share text.
 
 ## Project shape
 
@@ -63,6 +67,5 @@ The smoke test verifies deterministic daily stage generation, route summary text
 
 ## Possible next steps
 
-- Add one more planet skin unlocked by a clean run.
 - Add audio beeps using the Web Audio API.
 - Add optional ghost replay for the previous best run.

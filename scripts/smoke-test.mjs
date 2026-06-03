@@ -46,11 +46,12 @@ assert.equal(skilled.result, "finished", "skilled breezy play reaches the sunris
 assert.ok(skilled.score > 1200, "finished run earns a meaningful score");
 assert.ok(skilled.lives >= 1, "finished run preserves at least one life");
 
-const share = buildShareText(skilled);
+const share = buildShareText(skilled, "https://example.test/tiny-planet-hop/?date=2026-05-27&difficulty=breezy");
 assert.match(share, /Tiny Planet Hop 2026-05-27 Breezy/);
 assert.match(share, /reached sunrise/);
+assert.match(share, /Play this route: https:\/\/example\.test\/tiny-planet-hop\/\?date=2026-05-27&difficulty=breezy/);
 
-console.log("Smoke tests passed: deterministic daily stages, route summary, controls, hazard resolution, finish flow, and share text.");
+console.log("Smoke tests passed: deterministic daily stages, route summary, controls, hazard resolution, finish flow, and challenge share text.");
 
 function playSkilledRun(seedText, difficulty) {
   const run = createGame({ seedText, difficulty });

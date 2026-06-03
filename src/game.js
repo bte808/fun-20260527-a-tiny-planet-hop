@@ -228,7 +228,7 @@ export function getSnapshot(game) {
   };
 }
 
-export function buildShareText(game) {
+export function buildShareText(game, challengeUrl = "") {
   const snapshot = getSnapshot(game);
   const resultText =
     snapshot.result === "finished"
@@ -239,7 +239,9 @@ export function buildShareText(game) {
           ? "lost the orbit"
           : "still hopping";
 
-  return `Tiny Planet Hop ${game.seedText} ${DIFFICULTIES[game.difficulty].label}: ${snapshot.score} pts, ${snapshot.collectedCount}/${snapshot.totalStars} starbits, ${snapshot.clearedHazardCount}/${snapshot.totalHazards} craters cleared, ${resultText}.`;
+  const urlText = challengeUrl ? ` Play this route: ${challengeUrl}` : "";
+
+  return `Tiny Planet Hop ${game.seedText} ${DIFFICULTIES[game.difficulty].label}: ${snapshot.score} pts, ${snapshot.collectedCount}/${snapshot.totalStars} starbits, ${snapshot.clearedHazardCount}/${snapshot.totalHazards} craters cleared, ${resultText}.${urlText}`;
 }
 
 export function summarizeStageRoute(stage) {

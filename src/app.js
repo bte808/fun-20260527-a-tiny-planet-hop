@@ -8,7 +8,7 @@ import {
   summarizeStageRoute,
   tick,
   togglePause
-} from "./game.js?v=20260528a1";
+} from "./game.js?v=20260603a1";
 
 const canvas = document.querySelector("#gameCanvas");
 const context = canvas.getContext("2d");
@@ -25,17 +25,21 @@ const timeValue = document.querySelector("#timeValue");
 const livesValue = document.querySelector("#livesValue");
 const comboValue = document.querySelector("#comboValue");
 const bestText = document.querySelector("#bestText");
-const seedText = document.querySelector("#seedText");
+const seedElement = document.querySelector("#seedText");
 const goalText = document.querySelector("#goalText");
 const routeText = document.querySelector("#routeText");
+const challengeText = document.querySelector("#challengeText");
+const challengeButton = document.querySelector("#challengeButton");
 const difficultyButtons = [...document.querySelectorAll("[data-difficulty]")];
 
-let difficulty = "breezy";
-let game = createGame({ seedText: getLocalDateKey(), difficulty });
+const activeSeed = resolveChallengeSeed();
+let difficulty = resolveChallengeDifficulty();
+let game = createGame({ seedText: activeSeed, difficulty });
 let lastFrameTime = 0;
 let endSaved = false;
+let challengeFallbackText = "";
 
-seedText.textContent = game.seedText;
+seedElement.textContent = game.seedText;
 syncDifficultyButtons();
 syncHud();
 renderScene();
@@ -60,6 +64,12 @@ jumpButton.addEventListener("pointerdown", (event) => {
   syncHud();
 });
 
+jumpButton.addEventListener("click", (event) => {
+  event.preventDefault();
+  requestJump(game);
+  syncHud();
+});
+
 canvas.addEventListener("pointerdown", () => {
   if (game.mode === "ended") {
     resetRun();
@@ -71,19 +81,39 @@ canvas.addEventListener("pointerdown", () => {
 });
 
 shareButton.addEventListener("click", async () => {
-  const text = buildShareText(game);
+  const text = buildShareText(game, getChallengeUrl(game));
   try {
     await navigator.clipboard.writeText(text);
     shareButton.textContent = "Copied";
   } catch {
-    shareButton.textContent = text;
+    resultCopy.textContent = text;
+    shareButton.textContent = "Copy blocked";
   }
   window.setTimeout(() => {
     shareButton.textContent = "Copy result";
   }, 1600);
 });
 
+challengeButton.addEventListener("click", async () => {
+  const url = getChallengeUrl(game);
+  try {
+    await navigator.clipboard.writeText(url);
+    challengeButton.textContent = "Route copied";
+  } catch {
+    challengeFallbackText = url;
+    challengeText.textContent = url;
+    challengeButton.textContent = "Copy blocked";
+  }
+  window.setTimeout(() => {
+    challengeFallbackText = "";
+    challengeButton.textContent = "Copy route link";
+  }, 1600);
+});
+
 window.addEventListener("keydown", (event) => {
+  if (isInteractiveShortcutTarget(event.target)) {
+    return;
+  }
   if (event.code === "Space" || event.code === "ArrowUp") {
     event.preventDefault();
     requestJump(game);
@@ -130,10 +160,12 @@ function loop(timestamp) {
 }
 
 function resetRun() {
-  game = createGame({ seedText: getLocalDateKey(), difficulty });
+  game = createGame({ seedText: activeSeed, difficulty });
   endSaved = false;
   resultPanel.hidden = true;
   shareButton.textContent = "Copy result";
+  challengeButton.textContent = "Copy route link";
+  challengeFallbackText = "";
 }
 
 function syncHud() {
@@ -154,8 +186,10 @@ function syncHud() {
   pauseButton.textContent = snapshot.mode === "paused" ? "Resume" : "Pause";
   startButton.textContent = snapshot.mode === "ended" ? "Run again" : snapshot.mode === "ready" ? "Start run" : "Restart";
   bestText.textContent = Number(localStorage.getItem(bestKey()) ?? 0).toLocaleString("en-US");
+  seedElement.textContent = game.seedText;
   goalText.textContent = `${DIFFICULTIES[difficulty].label}: reach sunrise with 3 lives and a clean combo.`;
   routeText.textContent = summarizeStageRoute(game.stage);
+  challengeText.textContent = challengeFallbackText || `${DIFFICULTIES[difficulty].label} route ${game.seedText}`;
 }
 
 function syncDifficultyButtons() {
@@ -175,11 +209,37 @@ function showResult() {
   resultPanel.hidden = false;
   const won = game.result === "finished";
   resultTitle.textContent = won ? "Sunrise reached" : game.result === "timeout" ? "Orbit went dark" : "Boots need repair";
-  resultCopy.textContent = buildShareText(game);
+  resultCopy.textContent = buildShareText(game, getChallengeUrl(game));
 }
 
 function bestKey() {
   return `tiny-planet-hop:${game.seedText}:${difficulty}`;
+}
+
+function resolveChallengeSeed() {
+  const date = new URLSearchParams(window.location.search).get("date");
+  return /^\d{4}-\d{2}-\d{2}$/.test(date ?? "") ? date : getLocalDateKey();
+}
+
+function resolveChallengeDifficulty() {
+  const requestedDifficulty = new URLSearchParams(window.location.search).get("difficulty");
+  return Object.prototype.hasOwnProperty.call(DIFFICULTIES, requestedDifficulty ?? "") ? requestedDifficulty : "breezy";
+}
+
+function getChallengeUrl(currentGame) {
+  const url = new URL(window.location.href);
+  url.searchParams.set("date", currentGame.seedText);
+  url.searchParams.set("difficulty", currentGame.difficulty);
+  url.searchParams.delete("v");
+  url.hash = "";
+  return url.toString();
+}
+
+function isInteractiveShortcutTarget(target) {
+  return (
+    target instanceof HTMLElement &&
+    Boolean(target.closest("button, input, select, textarea, [contenteditable='true']"))
+  );
 }
 
 function renderScene() {
